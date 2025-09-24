@@ -1,0 +1,175 @@
+/* static/css/style.css */
+
+/* --- Base Setup --- */
+html { 
+    scroll-behavior: smooth;
+    /* THE FIX: We apply a fallback background color here, NOT on the body */
+    background-color: #000;
+}
+body, html {
+    margin: 0; padding: 0;
+    color: #00FF41;
+    font-family: 'VT323', monospace;
+    font-size: 22px; /* Increased base font size */
+}
+
+/* --- Backgrounds and Overlays --- */
+#matrix-video-bg { 
+    position: fixed; top: 0; left: 0; 
+    min-width: 100%; min-height: 100%; 
+    z-index: -2; 
+    opacity: 0.4; /* Increased opacity for more visibility */
+    object-fit: cover; 
+}
+.overlay { 
+    position: fixed; top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background: radial-gradient(ellipse at center, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.95) 100%); 
+    z-index: -1; 
+}
+
+/* --- Main Header Section --- */
+.main-header {
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    height: 100vh; text-align: center; padding: 0 20px;
+}
+.main-title {
+    /* FONT SIZE INCREASED */
+    font-size: 6em; 
+    color: #00FF41;
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.7), 0 0 15px rgba(0, 255, 65, 0.5);
+    margin: 0; 
+    animation: fadeIn 1s ease-in-out, textFlicker 5s infinite;
+}
+.subtitle { 
+    /* FONT SIZE INCREASED */
+    font-size: 1.5em; 
+    margin-top: 15px; margin-bottom: 40px; color: #ccc; 
+    animation: fadeIn 1.5s ease-in-out; 
+}
+.pill-container { display: flex; gap: 20px; animation: fadeIn 2s ease-in-out; }
+/* --- Pill Buttons Styling --- */
+.pill {
+    background: transparent;
+    border: 2px solid;
+    padding: 1em 1.5em;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.pill:hover {
+    color: #000;
+}
+
+.pill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    transition: all .3s;
+    z-index: -1;
+}
+
+.pill:hover::before {
+    left: 0;
+}
+
+.pill.blue {
+    color: #00a2ff;
+    border-color: #00a2ff;
+    text-shadow: 0 0 5px #00a2ff;
+}
+
+.pill.blue::before {
+    background: #00a2ff;
+}
+
+.pill.red {
+    color: #ff0048;
+    border-color: #ff0048;
+    text-shadow: 0 0 5px #ff0048;
+}
+
+.pill.red::before {
+    background: #ff0048;
+}
+
+/* --- Scroll Down Indicator --- */
+.scroll-indicator { position: absolute; bottom: 30px; cursor: pointer; color: #aaa; animation: fadeIn 2.5s ease-in-out; }
+.scroll-indicator .arrow { animation: bounce 2s infinite; font-size: 1.5em; }
+
+/* --- App Section & Terminal --- */
+.app-section { display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 50px 20px; }
+.terminal {
+    width: 100%; max-width: 800px; max-height: 85vh; padding: 2em;
+    border: 1px solid #00FF41; background: rgba(0, 15, 0, 0.9);
+    box-shadow: 0 0 15px rgba(0, 255, 65, 0.3); text-shadow: 0 0 3px rgba(0, 255, 65, 0.7);
+    z-index: 2; display: flex; flex-direction: column;
+}
+p { margin: 0 0 1em 0; }
+p::before { content: '> '; }
+
+/* --- About Grid Section --- */
+.about-section { padding: 100px 10%; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.grid-item {
+    border: 1px solid rgba(0, 255, 65, 0.2); background: rgba(0, 10, 0, 0.5);
+    padding: 30px; transition: all 0.3s ease-in-out;
+    opacity: 0; transform: translateY(30px);
+}
+.grid-item.is-visible { opacity: 1; transform: translateY(0); }
+.grid-item h3 { font-size: 1.8em; color: #fff; margin-top: 0; text-decoration: underline; text-decoration-color: #00FF41; }
+.grid-item p { color: #ccc; line-height: 1.7; font-size: 1.1em; }
+.grid-item p::before { content: ''; }
+.grid-item:hover { border-color: #00FF41; box-shadow: 0 0 15px rgba(0, 255, 65, 0.5); transform: translateY(-5px) !important; }
+
+/* --- RESPONSIVE DESIGN FOR MOBILE --- */
+@media (max-width: 768px) {
+    body, html { font-size: 18px; }
+    .main-title { font-size: 3em; } /* Adjusted for mobile */
+    .subtitle { font-size: 1.2em; }
+    .app-section { padding: 20px 10px; }
+    .terminal { padding: 1.5em; }
+    .about-section { padding: 80px 5%; }
+    .about-grid { grid-template-columns: 1fr; } /* Stack grid items */
+}
+
+/* --- Animations & Helpers --- */
+.hidden { display: none; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes textFlicker { 0%, 100% { opacity: 1; } 50.5% { opacity: 0.7; } 51% { opacity: 1; } }
+@keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-15px); } 60% { transform: translateY(-10px); } }
+
+/* --- Retained styles for pills, forms, scrollbars etc. --- */
+.pill { background: transparent; border: 2px solid; padding: 1em 1.5em; font-family: inherit; font-size: 16px; cursor: pointer; transition: all 0.3s; position: relative; overflow: hidden; }
+.pill:hover { color: #000; }
+.pill::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; transition: all .3s; z-index: -1; }
+.pill:hover::before { left: 0; }
+.pill.blue { color: #00a2ff; border-color: #00a2ff; text-shadow: 0 0 5px #00a2ff; }
+.pill.blue::before { background: #00a2ff; }
+.pill.red { color: #ff0048; border-color: #ff0048; text-shadow: 0 0 5px #ff0048; }
+.pill.red::before { background: #ff0048; }
+input[type="file"] { display: none; }
+.custom-file-upload { border: 1px dashed #00FF41; padding: 10px 15px; cursor: pointer; display: inline-block; margin-bottom: 10px; }
+.custom-file-upload:hover { background: #00FF41; color: #000; text-shadow: none; }
+#file-name { margin-left: 10px; color: #aaa; }
+#submit-btn { display: block; width: 100%; background: #00FF41; color: #000; border: none; padding: 12px 20px; cursor: pointer; font-family: inherit; font-size: 18px; margin-top: 1.5em; text-shadow: none; }
+#submit-btn:hover { background: #fff; box-shadow: 0 0 20px #fff; }
+#analysis-screen { overflow-y: auto; padding-right: 15px; }
+#analysis-screen::-webkit-scrollbar { width: 8px; }
+#analysis-screen::-webkit-scrollbar-track { background: #000; }
+#analysis-screen::-webkit-scrollbar-thumb { background: #00FF41; }
+.result-section { margin-top: 1.5em; border-left: 2px solid #00FF41; padding-left: 1em; }
+.result-section h3 { text-decoration: underline; margin-bottom: 0.5em; }
+.anomalies h3 { color: #FFA500; }
+.inversions h3 { color: #00FFFF; }
+.rating-text { font-size: 3em; color: #FFF; text-align: center; }
+.paragraph-result { white-space: normal; line-height: 1.6; }
+.paragraph-result::before { content: '' !important; }
+.final-advantage h3 { color: #00FF41; }

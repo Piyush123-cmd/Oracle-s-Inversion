@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project: Oracle's Inversion</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+</head>
+<body>
+    
+    <video autoplay muted loop playsinline id="matrix-video-bg">
+        <source src="{{ url_for('static', filename='videos/matrix_rain.mp4') }}" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <header class="main-header">
+        <h1 class="main-title" data-text="[ORACLE'S INVERSION]">[ORACLE'S INVERSION]</h1>
+        <p class="subtitle">This is your last chance. After this, there is no turning back.</p>
+        <div class="pill-container">
+            <button class="pill blue" id="blue-pill">Take the BLUE pill</button>
+            <button class="pill red" id="red-pill">Take the RED pill</button>
+        </div>
+        <div class="scroll-indicator">
+            <span>Learn More</span>
+            <div class="arrow">&darr;</div>
+        </div>
+    </header>
+
+    <section id="app-section" class="app-section hidden">
+        <div class="terminal" id="terminal" data-text="> ACCESSING ORACLE...">
+            <div id="upload-screen">
+                <p>> The door is open. The construct awaits.</p>
+                <p>> UPLOAD [RESIDUAL_SELF_IMAGE.PDF] TO INITIATE INVERSION.</p>
+                <form id="resume-form">
+                    <label for="resume-file" class="custom-file-upload">> CHOOSE CONSTRUCT...</label>
+                    <input type="file" id="resume-file" accept=".pdf" required>
+                    <span id="file-name">No construct selected.</span>
+                    <button type="submit" id="submit-btn">> INITIATE</button>
+                </form>
+            </div>
+            <div id="analysis-screen" class="hidden">
+                <p id="loading-text"></p>
+                <div id="results"></div>
+                <div id="final-message-container" class="hidden">
+                    <p id="final-message"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-section" class="about-section">
+        <div class="about-grid">
+            <div class="grid-item">
+                <h3>// WHAT IS THE ORACLE?</h3>
+                <p>The Oracle is an advanced analytical engine designed to deconstruct your resume. It exposes hidden vulnerabilities and provides a tactical blueprint for its reconstruction, helping you bypass the automated filters and human biases of the hiring "Matrix."</p>
+            </div>
+            <div class="grid-item">
+                <h3>// HOW IT WORKS</h3>
+                <p>Upon taking the 'Red Pill,' you'll be prompted to upload your resume. Our AI core then performs a deep analysis, evaluating everything from your career narrative to the impact of your language, generating a detailed, multi-point improvement plan.</p>
+            </div>
+            <div class="grid-item">
+                <h3>// THE TECHNOLOGY</h3>
+                <p>Built on a lightweight Python-Flask backend, the Oracle leverages the power of the Google Gemini API for nuanced text analysis. The immersive, responsive frontend is crafted with pure, efficient vanilla JavaScript and CSS3 animations.</p>
+            </div>
+            <div class="grid-item">
+                <h3>// YOUR ADVANTAGE</h3>
+                <p>Move beyond generic advice. Receive a hyper-personalized strategy to quantify your achievements and align your resume with what recruiters and screening software are programmed to look for. This is your key to escaping the applicant black hole.</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.getElementById('resume-file').onchange = function () {
+            document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'No construct selected.';
+        };
+    </script>
+</body>
+</html>
